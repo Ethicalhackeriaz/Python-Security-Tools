@@ -1,1 +1,1 @@
-# Add Python dependencies here
+# This project uses only Python's standard library; no dependencies to install.
