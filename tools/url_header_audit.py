@@ -1,4 +1,5 @@
 import argparse
+from urllib.parse import urlparse
 import urllib.request
 from urllib.error import URLError
 
@@ -13,6 +14,9 @@ HEADERS = [
 
 
 def audit_url(url: str, timeout: float = 10):
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise ValueError("URL must use http:// or https:// and include a hostname.")
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "Ethicalhackerbd-HeaderAudit/1.0"},
